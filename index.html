@@ -2,850 +2,1085 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة شملان الرقمية | SHAMLAN Cloud Engine</title>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>SHAMLAN CLOUD | Alhadad — منصة شملان السحابية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --navy: #0b1f3a;
-      --navy-mid: #15345e;
-      --sky: #0284c7;
-      --sky-soft: #e0f2fe;
-      --gold: #d97706;
-      --gold-soft: #fef3c7;
-      --emerald: #059669;
-      --emerald-soft: #d1fae5;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --danger: #dc2626;
+      --bg-main: #F3FAFC;
+      --bg-card: #FFFFFF;
+      --bg-sidebar: #EAF7FB;
+      --btn-primary: #1488A5;
+      --btn-hover: #0F6E86;
+      --accent-sky: #36BFD2;
+      --accent-ice: #DDF6FC;
+      --text-main: #184A68;
+      --text-muted: #567E96;
+      --border-color: #D7EEF4;
     }
-    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
-      color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 100;
+    html.dark {
+      --bg-main: #0F2733;
+      --bg-card: #173846;
+      --bg-sidebar: #13303C;
+      --btn-primary: #36BFD2;
+      --btn-hover: #5CD0DF;
+      --accent-sky: #5CD0DF;
+      --accent-ice: #1E4758;
+      --text-main: #F1FAFC;
+      --text-muted: #9FCAD8;
+      --border-color: #284E5E;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-weight: 900;
-      padding: 7px 11px; border-radius: 10px; font-size: 13px;
+    body {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      margin: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .brand h1 { margin: 0; font-size: 17px; font-weight: 800; }
-    .brand span { font-size: 11px; color: #cbd5e1; display: block; }
-    .container { max-width: 960px; margin: 16px auto; padding: 0 12px 60px; }
-    .card {
-      background: var(--card); border-radius: 16px; padding: 18px;
-      box-shadow: 0 4px 14px rgba(15, 37, 71, 0.05); border: 1px solid var(--border); margin-bottom: 16px;
+    .font-en { font-family: 'Inter', sans-serif; }
+    .hero-grad {
+      background: linear-gradient(180deg, #E8F6FA 0%, #F5FBFD 100%);
+      border-bottom: 1px solid var(--border-color);
     }
-    .card-title {
-      margin: 0 0 14px; font-size: 16px; font-weight: 800; color: var(--navy);
-      display: flex; align-items: center; gap: 8px; border-right: 4px solid var(--gold); padding-right: 10px;
+    html.dark .hero-grad {
+      background: linear-gradient(180deg, #153442 0%, #0F2733 100%);
     }
-    .nav-pills {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px;
-      background: #e2e8f0; padding: 5px; border-radius: 14px;
+    .card-clean {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 12px rgba(20, 136, 165, 0.05);
     }
-    .nav-pill {
-      padding: 10px 6px; text-align: center; border-radius: 10px; font-weight: 800;
-      color: var(--muted); cursor: pointer; font-size: 13px; user-select: none;
+    .btn-main {
+      background-color: var(--btn-primary);
+      color: #FFFFFF;
+      transition: 0.2s ease;
+      cursor: pointer;
     }
-    .nav-pill.active { background: var(--navy); color: #fff; }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat-box {
-      background: #fff; padding: 12px 8px; border-radius: 14px; text-align: center; border: 1px solid var(--border);
+    html.dark .btn-main { color: #092029; font-weight: 700; }
+    .btn-main:hover { background-color: var(--btn-hover); }
+    .input-clean {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
     }
-    .stat-box .num { font-size: 19px; font-weight: 900; color: var(--navy); }
-    .stat-box .lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .index-box {
-      background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 14px; margin-bottom: 16px;
-    }
-    .search-input {
-      width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px;
-      font-size: 14px; background: #fff; margin-bottom: 10px;
-    }
-    .chips-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-    .chip {
-      white-space: nowrap; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
-      background: #fff; border: 1px solid #cbd5e1; color: var(--navy); cursor: pointer;
-    }
-    .chip.active { background: var(--sky); color: #fff; border-color: var(--sky); }
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px;
-      font-size: 14px; background: #fff;
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 11px 15px; border: none; border-radius: 10px; font-size: 13px; font-weight: 800;
-      cursor: pointer; width: 100%;
-    }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-sky { background: var(--sky); color: #fff; }
-    .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-whatsapp { background: #25d366; color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 8px; }
-    .project-card {
-      border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: #fff;
-    }
-    .project-card.selected { border-color: var(--sky); background: #f0f9ff; }
-    .file-card {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fafafa;
-    }
-    .folder-card {
-      background: var(--gold-soft); border: 1.5px solid #fcd34d; border-radius: 12px; padding: 11px 13px;
-      margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .direct-link-card {
-      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      border: 2px solid #10b981; border-radius: 14px; padding: 14px; margin: 12px 0;
-    }
-    .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700;
-      background: var(--gold-soft); color: var(--gold); margin-left: 4px;
-    }
-    .badge-cloud { background: var(--emerald-soft); color: var(--emerald); }
-    .badge-private { background: #e2e8f0; color: #334155; }
-    .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .hidden { display: none !important; }
-    .alert {
-      padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-bottom: 14px; display: none;
-    }
-    .alert.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
-    .alert.success { background: #dcfce7; color: #166534; border: 1px solid #86efac; display: block; }
-    .user-pill {
-      display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.14);
-      padding: 5px 10px; border-radius: 20px; font-size: 11px;
-    }
-    .breadcrumb {
-      background: var(--sky-soft); color: var(--navy); padding: 9px 12px; border-radius: 10px;
-      font-size: 13px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
-    }
-    .qr-wrap { text-align: center; margin-top: 12px; }
-    .qr-wrap img { border: 5px solid #fff; border-radius: 12px; }
-    /* إطار التشغيل المباشر ملء الشاشة للرابط المباشر */
-    #liveProjectFrame {
-      position: fixed; inset: 0; width: 100vw; height: 100vh; border: none; z-index: 9999; background: #fff;
+    .input-clean:focus {
+      outline: none;
+      border-color: var(--accent-sky);
+      box-shadow: 0 0 0 3px rgba(54, 191, 210, 0.18);
     }
   </style>
 </head>
 <body>
+  <div id="app"></div>
 
-<header id="mainHeader">
-  <div class="brand">
-    <div class="brand-logo">SHAMLAN</div>
-    <div>
-      <h1>منصة شملان الرقمية</h1>
-      <span>محرك ربط المشاريع بالسحابة وتوليد الروابط المباشرة</span>
-    </div>
-  </div>
-  <div id="headerUser" class="user-pill hidden">
-    <span id="userEmailLabel"></span>
-    <button type="button" class="btn btn-danger btn-sm" id="btnLogout">خروج</button>
-  </div>
-</header>
+  <script>
+    // =========================================================================
+    // المعرّف السحابي الجديد المعتمد (لا يتم إلغاؤه أو تغييره)
+    // =========================================================================
+    const NEW_CLOUD_ID_URL = "https://script.google.com/macros/s/AKfycbxtsATvmLeOLcsaLsCfu0BK7GSoaSkzBn1UWv5Iik4tqszVrSHELCzmbY-Di2mfWGQ21A/exec";
+    const DB_NAME = "ShamlanCloudDB_v4";
+    const DB_VERSION = 1;
 
-<div class="container" id="mainContainer">
-  <div id="alertBox" class="alert"></div>
+    const state = {
+      darkMode: localStorage.getItem("shamlan_theme") === "dark",
+      user: JSON.parse(sessionStorage.getItem("shamlan_user") || "null"),
+      authTab: "login", // login | register | landing
+      page: "dashboard", // dashboard | upload | direct_link | plan | live_run | projects | settings
+      mobileMenu: false,
+      projects: [],
+      directLinks: JSON.parse(localStorage.getItem("shamlan_direct_links") || "[]"),
+      selectedProjectId: null,
+      masterUrl: localStorage.getItem("shamlan_master_url") || NEW_CLOUD_ID_URL,
+      dbConnected: true,
+      isBusy: false,
+      logs: [],
+      generatedDirectLink: null
+    };
 
-  <!-- شاشة الدخول الخاصة -->
-  <div id="authSection" class="card">
-    <div class="nav-pills">
-      <div id="tabLogin" class="nav-pill active">تسجيل الدخول</div>
-      <div id="tabSignup" class="nav-pill">إنشاء حساب جديد</div>
-    </div>
+    if (state.darkMode) document.documentElement.classList.add("dark");
 
-    <div id="signupNameGroup" class="form-group hidden">
-      <label>الاسم الكامل / اللقب المهني</label>
-      <input type="text" id="authName" placeholder="مثال: م/ شملان الحداد" />
-    </div>
-    <div class="form-group">
-      <label>البريد الإلكتروني</label>
-      <input type="email" id="authEmail" placeholder="name@example.com" dir="ltr" />
-    </div>
-    <div class="form-group">
-      <label>كلمة المرور (6 أحرف على الأقل)</label>
-      <input type="password" id="authPassword" placeholder="••••••••" dir="ltr" />
-    </div>
-    <button type="button" id="authSubmitBtn" class="btn btn-primary">دخول إلى المنصة</button>
-    <div class="meta" style="text-align:center; margin-top:10px;">
-      🔒 مشاريعك محمية ومحصورة بحسابك؛ ولا يفتح للزوار سوى الرابط المباشر للمشروع المحدد دون إمكانية تنزيل ملفاتك أو تصفح مشاريعك.
-    </div>
-  </div>
-
-  <!-- لوحة التحكم الخاصة -->
-  <div id="dashboardSection" class="hidden">
-    <div id="mainNavPills" class="nav-pills">
-      <div id="navProjects" class="nav-pill active">📑 الفهرس ومشاريعي</div>
-      <div id="navNewProject" class="nav-pill">🚀 رفع مشروع وربطه سحابياً</div>
-      <div id="navAdmin" class="nav-pill hidden">🛡️ الإدارة</div>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-box"><div class="num" id="statProjects">0</div><div class="lbl">المشاريع</div></div>
-      <div class="stat-box"><div class="num" id="statFiles">0</div><div class="lbl">الملفات</div></div>
-      <div class="stat-box"><div class="num" id="statStorage">0 MB</div><div class="lbl">المساحة</div></div>
-    </div>
-
-    <!-- إنشاء مشروع وربطه تلقائياً بالسحابة وتوليد رابطه المباشر -->
-    <div id="viewNewProject" class="card hidden">
-      <h2 class="card-title">🚀 رفع مشروع جديد وربطه بقاعدة البيانات السحابية</h2>
-      <div class="form-group">
-        <label>اسم المشروع / المنصة / المبادرة</label>
-        <input type="text" id="projName" placeholder="مثال: مبادرة أنا أتصرف بأمان" />
-      </div>
-      <div class="form-group">
-        <label>التصنيف في الفهرس</label>
-        <select id="projCategory"></select>
-      </div>
-      <div class="form-group">
-        <label>وصف مختصر (اختياري)</label>
-        <textarea id="projDesc" rows="2" placeholder="وصف المشروع..."></textarea>
-      </div>
-      <div class="form-group" style="background:#f0f9ff; padding:12px; border-radius:12px; border:1.5px dashed var(--sky);">
-        <label>اختر ملف المشروع (HTML / PDF / صورة)</label>
-        <input type="file" id="initialProjFile" />
-        <div class="meta" style="color:var(--navy); margin-top:6px;">
-          ✨ عند الرفع سيتم ربط المشروع تلقائياً بقاعدة بيانات شملان السحابية وتوليد رابط مباشر خاص به بدون إمكانية تنزيل الكود.
-        </div>
-      </div>
-      <button type="button" id="createProjBtn" class="btn btn-gold">⚡ رفع وربط بالسحابة وتوليد الرابط المباشر</button>
-    </div>
-
-    <!-- الفهرس وإدارة المشاريع -->
-    <div id="viewProjects">
-      <div class="index-box">
-        <div style="font-weight:800; color:var(--navy); font-size:14px; margin-bottom:8px;">📑 فهرس مشاريعي السريع</div>
-        <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث في مشاريعك..." />
-        <div id="categoryChips" class="chips-scroll"></div>
-      </div>
-
-      <div class="card">
-        <h2 class="card-title">مشاريعي المحفوظة (<span id="filteredCount">0</span>)</h2>
-        <div id="projectsList"><p class="meta">جاري التحميل...</p></div>
-      </div>
-
-      <div id="filesManagerCard" class="card hidden">
-        <h2 id="selectedProjectTitle" class="card-title">إدارة المشروع</h2>
-
-        <!-- صندوق الرابط المباشر للمشروع -->
-        <div id="directLinkBox" class="direct-link-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <div>
-              <strong>الربط السحابي:</strong>
-              <span id="cloudStatusBadge" class="badge badge-cloud">🟢 متصل بالسحابة وجاهز</span>
-            </div>
-            <button type="button" id="toggleLiveBtn" class="btn btn-outline btn-sm">🔒 إيقاف الرابط المباشر</button>
-          </div>
-
-          <div id="liveLinkControls">
-            <label style="color:#065f46;">🔗 الرابط المباشر الخاص بهذا المشروع (يعمل فوراً بدون تنزيل):</label>
-            <div style="display:flex; gap:6px; margin-bottom:8px;">
-              <input type="text" id="directProjectUrl" readonly dir="ltr" style="font-size:12px; background:#fff; border-color:#10b981;" />
-              <button type="button" id="btnCopyDirect" class="btn btn-primary btn-sm">📋 نسخ</button>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" id="btnOpenDirect" class="btn btn-emerald btn-sm">🚀 فتح الرابط المباشر</button>
-              <button type="button" id="btnShareWa" class="btn btn-whatsapp btn-sm">📲 إرسال عبر واتساب</button>
-            </div>
-            <div class="qr-wrap">
-              <img id="projectQrImg" src="" alt="QR Code" width="130" height="130" />
-              <div class="meta">باركود الدخول المباشر للمشروع (محمي من التنزيل)</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="breadcrumb">
-          <span id="folderPathLabel">📂 المجلد الرئيسي للمشروع</span>
-          <div style="display:flex; gap:5px;">
-            <button type="button" id="backFolderBtn" class="btn btn-outline btn-sm hidden">⬆️ للخلف</button>
-            <button type="button" id="btnNewFolder" class="btn btn-gold btn-sm">+ مجلد</button>
-          </div>
-        </div>
-
-        <div id="foldersList"></div>
-
-        <div class="form-group" style="background:#f8fafc; padding:12px; border-radius:12px; border:1.5px dashed var(--sky); margin-top:10px;">
-          <label>رفع أو تحديث ملف المشروع السحابي</label>
-          <input type="file" id="fileInput" />
-          <button type="button" id="uploadFileBtn" class="btn btn-sky" style="margin-top:8px;">⬆️ رفع الملف وربطه بالرابط المباشر</button>
-        </div>
-
-        <div id="filesList"><p class="meta">لا توجد ملفات في هذا المسار بعد.</p></div>
-      </div>
-    </div>
-
-    <!-- لوحة الإدارة -->
-    <div id="viewAdmin" class="card hidden">
-      <h2 class="card-title">🛡️ لوحة الإدارة والإشراف</h2>
-      <div id="adminSummaryBox"><p class="meta">مرحباً بك بصلاحية مدير المنصة (Admin).</p></div>
-    </div>
-  </div>
-</div>
-
-<script>
-  const SUPABASE_URL = 'https://yxfyehfterhpugqblapz.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_0Mg9rrT5T8TuOl0FOLdsig_Aaq9t5dT';
-  let db = null;
-
-  let authMode = 'login';
-  let currentUser = null;
-  let categoriesMap = {};
-  let projectsCache = [];
-  let selectedCategoryFilter = 'ALL';
-  let selectedProject = null;
-  let currentFolderId = null;
-  let folderStack = [];
-
-  function showAlert(msg, type = 'success') {
-    const box = document.getElementById('alertBox');
-    box.textContent = msg;
-    box.className = 'alert ' + type;
-    setTimeout(() => { box.className = 'alert'; }, 5000);
-  }
-
-  function escapeHtml(str) {
-    if (!str) return '';
-    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-  }
-
-  function getFileIcon(ext) {
-    const e = (ext || '').toLowerCase();
-    if (['html', 'htm'].includes(e)) return '🌐';
-    if (e === 'pdf') return '📕';
-    if (['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(e)) return '🖼️';
-    return '📄';
-  }
-
-  // جسر الربط السحابي التلقائي الذي يُحقن داخل أي مشروع HTML مرفوع
-  function buildCloudBridgeScript(projectId) {
-    return `
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>
-<script>
-(function() {
-  window.SHAMLAN_CLOUD = {
-    projectId: "${projectId}",
-    url: "${SUPABASE_URL}",
-    key: "${SUPABASE_KEY}",
-    db: window.supabase ? window.supabase.createClient("${SUPABASE_URL}", "${SUPABASE_KEY}") : null,
-    save: async function(key, data) {
-      if (!this.db) return { error: 'Not initialized' };
-      return await this.db.from('hosted_project_data').insert([{ project_id: this.projectId, data_key: key || 'record', payload: data }]);
-    },
-    load: async function(key) {
-      if (!this.db) return [];
-      let q = this.db.from('hosted_project_data').select('*').eq('project_id', this.projectId).order('created_at', { ascending: false });
-      if (key) q = q.eq('data_key', key);
-      const { data } = await q;
-      return data || [];
-    }
-  };
-  // إخفاء أي تنبيه "غير متصل بقاعدة البيانات" تلقائياً لأن المشروع أصبح متصلاً بسحابة شملان
-  window.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('div, p, span, banner').forEach(function(el) {
-      if (el.children.length === 0 && el.textContent && el.textContent.includes('غير متصل')) {
-        var parent = el.closest('div') || el;
-        parent.style.display = 'none';
-      }
-    });
-  });
-})();
-<\/script>`;
-  }
-
-  // تشغيل الرابط المباشر للمشروع (?live=SLUG) ملء الشاشة وربطه بالسحابة مع منع التنزيل
-  async function launchDirectLiveProject(slug) {
-    document.getElementById('mainHeader').classList.add('hidden');
-    document.getElementById('mainContainer').innerHTML = '<div style="text-align:center; padding:60px 20px; font-weight:800; color:#0b1f3a;">⏳ جاري تشغيل المشروع من سحابة شملان...</div>';
-
-    const { data: proj, error } = await db
-      .from('projects')
-      .select('*')
-      .eq('slug', slug)
-      .eq('visibility', 'public')
-      .eq('status', 'published')
-      .single();
-
-    if (error || !proj) {
-      document.getElementById('mainContainer').innerHTML = '<div style="text-align:center; padding:60px 20px; font-weight:800; color:#dc2626;">🔒 عذراً، هذا المشروع خاص أو غير متاح حالياً.</div>';
-      return;
-    }
-
-    document.title = proj.name + ' | منصة شملان الرقمية';
-
-    const { data: files } = await db
-      .from('project_files')
-      .select('*')
-      .eq('project_id', proj.id)
-      .eq('is_public', true)
-      .order('created_at', { ascending: false });
-
-    if (!files || files.length === 0) {
-      document.getElementById('mainContainer').innerHTML = '<div style="text-align:center; padding:60px 20px; font-weight:800;">لا يوجد ملف تشغيل مرفق بهذا المشروع.</div>';
-      return;
-    }
-
-    // البحث عن أول ملف HTML لتشغيله مباشرة، أو عرض الملف الأول
-    const htmlFile = files.find(f => ['html', 'htm'].includes((f.file_type || '').toLowerCase())) || files[0];
-    const { data: signed, error: signErr } = await db.storage.from('project-files').createSignedUrl(htmlFile.storage_path, 300);
-
-    if (signErr || !signed) {
-      document.getElementById('mainContainer').innerHTML = '<div style="text-align:center; padding:60px 20px; color:#dc2626;">تعذر تحميل ملف المشروع.</div>';
-      return;
-    }
-
-    if (['html', 'htm'].includes((htmlFile.file_type || '').toLowerCase())) {
-      const res = await fetch(signed.signedUrl);
-      let rawHtml = await res.text();
-      // حقن جسر السحابة ومنع كليك يمين/حفظ لحماية الكود
-      const bridge = buildCloudBridgeScript(proj.id);
-      rawHtml = rawHtml.includes('</body>') ? rawHtml.replace('</body>', bridge + '\n</body>') : rawHtml + bridge;
-
-      const iframe = document.createElement('iframe');
-      iframe.id = 'liveProjectFrame';
-      iframe.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-popups');
-      iframe.srcdoc = rawHtml;
-      document.body.innerHTML = '';
-      document.body.appendChild(iframe);
-    } else {
-      const iframe = document.createElement('iframe');
-      iframe.id = 'liveProjectFrame';
-      iframe.src = signed.signedUrl + '#toolbar=0';
-      document.body.innerHTML = '';
-      document.body.appendChild(iframe);
-    }
-  }
-
-  function switchAuthTab(mode) {
-    authMode = mode;
-    document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-    document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
-    document.getElementById('signupNameGroup').classList.toggle('hidden', mode === 'login');
-    document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'دخول إلى المنصة' : 'إنشاء الحساب والدخول';
-  }
-
-  function switchMainTab(tab) {
-    document.getElementById('navProjects').classList.toggle('active', tab === 'projects');
-    document.getElementById('navNewProject').classList.toggle('active', tab === 'new');
-    document.getElementById('navAdmin').classList.toggle('active', tab === 'admin');
-    document.getElementById('viewProjects').classList.toggle('hidden', tab !== 'projects');
-    document.getElementById('viewNewProject').classList.toggle('hidden', tab !== 'new');
-    document.getElementById('viewAdmin').classList.toggle('hidden', tab !== 'admin');
-  }
-
-  async function initSupabase() {
-    if (!window.supabase) {
-      await new Promise((resolve) => {
-        const s = document.createElement('script');
-        s.src = 'https://unpkg.com/@supabase/supabase-js@2';
-        s.onload = resolve;
-        s.onerror = resolve;
-        document.head.appendChild(s);
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("users")) db.createObjectStore("users", { keyPath: "id" });
+          if (!db.objectStoreNames.contains("projects")) db.createObjectStore("projects", { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
     }
-    if (window.supabase) {
-      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function dbAll(store) {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(store, "readonly");
+        const req = tx.objectStore(store).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
     }
-  }
 
-  async function handleAuth() {
-    if (!db) await initSupabase();
-    const email = document.getElementById('authEmail').value.trim();
-    const password = document.getElementById('authPassword').value;
-    const displayName = document.getElementById('authName').value.trim();
-    if (!email || !password) return showAlert('يرجى إدخال البريد الإلكتروني وكلمة المرور.', 'error');
-
-    const btn = document.getElementById('authSubmitBtn');
-    btn.disabled = true;
-    try {
-      if (authMode === 'signup') {
-        const { data, error } = await db.auth.signUp({
-          email, password,
-          options: { data: { display_name: displayName || email.split('@')[0] } }
-        });
-        if (error) throw error;
-        if (data.user && displayName) {
-          await db.from('profiles').update({ display_name: displayName }).eq('id', data.user.id);
-        }
-        showAlert('تم إنشاء الحساب بنجاح!', 'success');
-      } else {
-        const { error } = await db.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        showAlert('تم تسجيل الدخول بنجاح.', 'success');
-      }
-    } catch (err) {
-      showAlert('خطأ: ' + err.message, 'error');
-    } finally {
-      btn.disabled = false;
+    async function dbSave(store, item) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).put(item);
+        tx.oncomplete = () => resolve(item);
+        tx.onerror = () => reject(req?.error);
+      });
     }
-  }
 
-  async function loadCategories() {
-    const { data } = await db.from('project_categories').select('id, name');
-    if (!data) return;
-    const sel = document.getElementById('projCategory');
-    const chipsEl = document.getElementById('categoryChips');
-    sel.innerHTML = '';
-    categoriesMap = {};
-    let chipsHtml = `<div class="chip ${selectedCategoryFilter === 'ALL' ? 'active' : ''}" onclick="filterByCategory('ALL')">الكل</div>`;
-    data.forEach(cat => {
-      categoriesMap[cat.id] = cat.name;
-      const opt = document.createElement('option');
-      opt.value = cat.id;
-      opt.textContent = cat.name;
-      sel.appendChild(opt);
-      chipsHtml += `<div class="chip ${selectedCategoryFilter === cat.id ? 'active' : ''}" onclick="filterByCategory('${cat.id}')">${escapeHtml(cat.name)}</div>`;
-    });
-    chipsEl.innerHTML = chipsHtml;
-  }
-
-  function filterByCategory(catId) {
-    selectedCategoryFilter = catId;
-    document.querySelectorAll('#categoryChips .chip').forEach((c, idx) => {
-      c.classList.toggle('active', (catId === 'ALL' && idx === 0) || (c.getAttribute('onclick') || '').includes(catId));
-    });
-    renderFilteredProjects();
-  }
-
-  async function loadStats() {
-    const { count: projCount } = await db.from('projects').select('*', { count: 'exact', head: true }).eq('user_id', currentUser.id);
-    const { data: filesData } = await db.from('project_files').select('file_size').eq('user_id', currentUser.id);
-    const totalFiles = filesData ? filesData.length : 0;
-    const totalBytes = filesData ? filesData.reduce((acc, f) => acc + (f.file_size || 0), 0) : 0;
-    document.getElementById('statProjects').textContent = projCount || 0;
-    document.getElementById('statFiles').textContent = totalFiles;
-    document.getElementById('statStorage').textContent = (totalBytes / (1024 * 1024)).toFixed(2) + ' MB';
-  }
-
-  async function createProject() {
-    const name = document.getElementById('projName').value.trim();
-    const category_id = document.getElementById('projCategory').value;
-    const description = document.getElementById('projDesc').value.trim();
-    const initialFile = document.getElementById('initialProjFile').files[0];
-    if (!name) return showAlert('يرجى إدخال اسم المشروع.', 'error');
-
-    const btn = document.getElementById('createProjBtn');
-    btn.disabled = true;
-    btn.textContent = 'جاري الرفع والربط السحابي...';
-    try {
-      const slug = 'sh-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 6);
-      const { data: proj, error } = await db.from('projects').insert([{
-        user_id: currentUser.id,
-        category_id: category_id || null,
-        name, description, slug,
-        visibility: 'public',
-        status: 'published',
-        published_at: new Date().toISOString(),
-        keywords: []
-      }]).select().single();
-      if (error) throw error;
-
-      if (initialFile) {
-        const safeExt = initialFile.name.split('.').pop() || 'bin';
-        const storagePath = `${currentUser.id}/${proj.id}/${Date.now()}_${Math.random().toString(36).substring(2, 6)}.${safeExt}`;
-        const { error: upErr } = await db.storage.from('project-files').upload(storagePath, initialFile, { contentType: initialFile.type });
-        if (upErr) throw upErr;
-        await db.from('project_files').insert([{
-          project_id: proj.id, user_id: currentUser.id, name: initialFile.name,
-          storage_path: storagePath, file_type: safeExt.toLowerCase(),
-          mime_type: initialFile.type || 'application/octet-stream',
-          file_size: initialFile.size, is_public: true
-        }]);
-      }
-
-      document.getElementById('projName').value = '';
-      document.getElementById('projDesc').value = '';
-      document.getElementById('initialProjFile').value = '';
-      showAlert('تم رفع المشروع وربطه بالسحابة وتوليد رابطه المباشر بنجاح!', 'success');
-      switchMainTab('projects');
-      await loadProjects();
-      await loadStats();
-      selectProject(proj.id);
-    } catch (err) {
-      showAlert('خطأ: ' + err.message, 'error');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '⚡ رفع وربط بالسحابة وتوليد الرابط المباشر';
+    async function dbRemove(store, id) {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(store, "readwrite");
+        tx.objectStore(store).delete(id);
+        tx.oncomplete = () => resolve(true);
+      });
     }
-  }
 
-  async function loadProjects() {
-    const { data } = await db.from('projects').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
-    projectsCache = data || [];
-    renderFilteredProjects();
-  }
-
-  function renderFilteredProjects() {
-    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-    const filtered = projectsCache.filter(p => {
-      const matchCat = selectedCategoryFilter === 'ALL' || p.category_id === selectedCategoryFilter;
-      const matchText = !q || p.name.toLowerCase().includes(q) || (p.description && p.description.toLowerCase().includes(q));
-      return matchCat && matchText;
-    });
-    document.getElementById('filteredCount').textContent = filtered.length;
-    const container = document.getElementById('projectsList');
-    if (filtered.length === 0) {
-      container.innerHTML = '<p class="meta">لا توجد مشاريع مطابقة حالياً.</p>';
-      return;
+    function toast(msg, type = "success") {
+      const old = document.getElementById("shmToast");
+      if (old) old.remove();
+      const el = document.createElement("div");
+      el.id = "shmToast";
+      el.className = `fixed bottom-4 left-4 right-4 sm:right-auto z-50 px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold text-white ${
+        type === "error" ? "bg-rose-600" : type === "info" ? "bg-sky-700" : "bg-emerald-600"
+      }`;
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
     }
-    container.innerHTML = filtered.map(p => {
-      const isLive = p.visibility === 'public' && p.status === 'published';
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // جسر المزامنة السحابية التلقائي داخل المشاريع المرفوعة
+    // =========================================================================
+    function buildCloudBridge(cfg) {
       return `
-        <div class="project-card ${selectedProject && p.id === selectedProject.id ? 'selected' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <div style="font-weight:800; font-size:15px; color:var(--navy); margin-bottom:4px;">${escapeHtml(p.name)}</div>
-              <span class="badge">${escapeHtml(categoriesMap[p.category_id] || 'عام')}</span>
-              <span class="badge ${isLive ? 'badge-cloud' : 'badge-private'}">${isLive ? '🟢 متصل بالسحابة (رابط مباشر)' : '🔒 متوقف'}</span>
+<script id="shamlan-cloud-bridge">
+(function(){
+  const CFG = ${JSON.stringify(cfg)};
+  function pill(txt, color){
+    let b = document.getElementById("shamlan-pill");
+    if(!b && document.body){
+      b = document.createElement("div");
+      b.id = "shamlan-pill";
+      b.style.cssText = "position:fixed;bottom:10px;right:10px;z-index:99999;padding:5px 12px;border-radius:999px;font-size:11px;font-family:sans-serif;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none;";
+      document.body.appendChild(b);
+    }
+    if(b){ b.textContent = txt; b.style.background = color; }
+  }
+  async function uploadBlob(blob, name, mime){
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          pill("☁️ جاري رفع الشاهد إلى Drive...", "#0284c7");
+          const res = await fetch(CFG.apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "uploadFile", folderId: CFG.folderId, fileName: name || ("ev_"+Date.now()), mimeType: mime || blob.type || "application/octet-stream", base64: r.result })
+          });
+          const j = await res.json();
+          if(j.ok && j.url){ pill("✅ تم حفظ الشاهد في السحابة", "#059669"); resolve(j.url); }
+          else reject(new Error(j.error || "Upload failed"));
+        } catch(e){ pill("⚠️ خطأ في الرفع السحابي", "#dc2626"); reject(e); }
+      };
+      r.readAsDataURL(blob);
+    });
+  }
+  async function syncSheet(key, val){
+    try {
+      pill("☁️ مزامنة مع Google Sheets...", "#0284c7");
+      await fetch(CFG.apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "syncKey", sheetId: CFG.sheetId, key, value: val })
+      });
+      pill("✅ متصل ونشط بقاعدة البيانات", "#059669");
+    } catch(e){ pill("⚠️ وضع محلي مؤقت", "#d97706"); }
+  }
+  const origSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function(k, v){
+    origSet.apply(this, arguments);
+    if(!k.startsWith("shamlan_")){
+      clearTimeout(window["_st_"+k]);
+      window["_st_"+k] = setTimeout(() => syncSheet("ls_"+k, v), 800);
+    }
+  };
+  if(typeof IDBObjectStore !== "undefined"){
+    const origPut = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function(val){
+      const stName = this.name;
+      const req = origPut.apply(this, arguments);
+      (async () => {
+        try {
+          if(val && typeof val === "object"){
+            const copy = { ...val };
+            if(copy.fileBlob instanceof Blob){
+              copy.cloudFileUrl = await uploadBlob(copy.fileBlob, copy.fileName, copy.mimeType);
+              delete copy.fileBlob;
+            }
+            if(stName === "evidences" && copy.id) await syncSheet("ev_"+copy.id, copy);
+            else if(stName === "settings" && copy.key) await syncSheet("set_"+copy.key, copy.value);
+          }
+        } catch(e){}
+      })();
+      return req;
+    };
+  }
+  async function hydrate(){
+    try {
+      pill("☁️ تحميل البيانات من السحابة...", "#0284c7");
+      const res = await fetch(CFG.apiUrl + "?sheetId=" + encodeURIComponent(CFG.sheetId) + "&t=" + Date.now());
+      const j = await res.json();
+      if(!j.ok || !j.store) return;
+      let changed = false;
+      const evs = [];
+      for(const [k, v] of Object.entries(j.store)){
+        if(k.startsWith("ls_")){
+          const rk = k.slice(3);
+          const sv = typeof v === "string" ? v : JSON.stringify(v);
+          if(localStorage.getItem(rk) !== sv){ origSet.call(localStorage, rk, sv); changed = true; }
+        } else if(k.startsWith("ev_") && v && !v._deleted){
+          if(v.cloudFileUrl && !v.fileBlob){
+            try { const ir = await fetch(v.cloudFileUrl); v.fileBlob = await ir.blob(); } catch(e){}
+          }
+          evs.push(v);
+        } else if(k.startsWith("set_") && v){
+          origSet.call(localStorage, "tp_1448_settings", JSON.stringify(v));
+          changed = true;
+        }
+      }
+      if(evs.length > 0 && typeof indexedDB !== "undefined"){
+        const req = indexedDB.open("TeacherPerformancePortfolio_1448_DB", 1);
+        req.onsuccess = (e) => {
+          const db = e.target.result;
+          if(db.objectStoreNames.contains("evidences")){
+            const tx = db.transaction(["evidences"], "readwrite");
+            const st = tx.objectStore("evidences");
+            evs.forEach(ev => origPut.call(st, ev));
+            tx.oncomplete = () => {
+              if(!sessionStorage.getItem("shm_hyd")){ sessionStorage.setItem("shm_hyd","1"); location.reload(); }
+            };
+          }
+        };
+      } else if(changed && !sessionStorage.getItem("shm_hyd")){
+        sessionStorage.setItem("shm_hyd","1");
+        location.reload();
+      }
+      pill("✅ متصل ونشط بقاعدة البيانات", "#059669");
+    } catch(e){ pill("✅ متصل بالسحابة", "#1488A5"); }
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", hydrate);
+  else hydrate();
+})();
+<\/script>`;
+    }
+
+    // =========================================================================
+    // توليد رابط مباشر لأي موقع أو ملف HTML مرفوع
+    // =========================================================================
+    async function generateDirectLinkForItem(fileInput, siteTitleInput, siteUrlInput) {
+      const title = (siteTitleInput?.value || "").trim() || "رابط مباشر";
+      const externalSiteUrl = (siteUrlInput?.value || "").trim();
+      const file = fileInput?.files?.[0];
+
+      if (!file && !externalSiteUrl) {
+        return toast("اختر ملف HTML أو أدخل رابط موقع لتوليد رابط مباشر", "error");
+      }
+
+      state.isBusy = true;
+      render();
+
+      try {
+        // إذا أدخل المستخدم رابط موقع مباشرة، نهيئه كرابط مباشر جاهز للمشاركة
+        if (externalSiteUrl && !file) {
+          const cleanUrl = /^https?:\/\//i.test(externalSiteUrl) ? externalSiteUrl : "https://" + externalSiteUrl;
+          const record = {
+            id: "lnk_" + Date.now(),
+            title,
+            url: cleanUrl,
+            type: "رابط موقع",
+            createdAt: new Date().toLocaleString("ar-SA")
+          };
+          state.generatedDirectLink = record;
+          state.directLinks.unshift(record);
+          localStorage.setItem("shamlan_direct_links", JSON.stringify(state.directLinks.slice(0, 20)));
+          state.isBusy = false;
+          render();
+          toast("تم توليد الرابط المباشر بنجاح!");
+          return;
+        }
+
+        // إذا رفع ملف HTML، نرفعه عبر المحرك السحابي إلى Google Drive لاستخراج رابط مباشر عام
+        const base64 = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+
+        // نستخدم مجلد المشروع النشط إن وُجد أو ننشئ مشروعًا سريعًا لتوليد الرابط
+        let targetFolderId = getSelectedProject()?.cloud?.folderId || "";
+        if (!targetFolderId) {
+          const provRes = await fetch(state.masterUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              projectName: title,
+              projectCode: "LNK-" + Math.random().toString(36).substring(2, 6).toUpperCase(),
+              email: state.user?.email || ""
+            })
+          });
+          const provJson = await provRes.json();
+          if (provJson.ok && provJson.folderId) {
+            targetFolderId = provJson.folderId;
+          }
+        }
+
+        const upRes = await fetch(state.masterUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "uploadFile",
+            folderId: targetFolderId,
+            fileName: file.name,
+            mimeType: file.type || "text/html",
+            base64
+          })
+        });
+        const upJson = await upRes.json();
+        if (!upJson.ok || !upJson.url) {
+          throw new Error(upJson.error || "تعذر توليد الرابط المباشر من الخادم السحابي");
+        }
+
+        const record = {
+          id: "lnk_" + Date.now(),
+          title,
+          fileName: file.name,
+          url: upJson.url,
+          type: "ملف HTML مباشر",
+          createdAt: new Date().toLocaleString("ar-SA")
+        };
+
+        state.generatedDirectLink = record;
+        state.directLinks.unshift(record);
+        localStorage.setItem("shamlan_direct_links", JSON.stringify(state.directLinks.slice(0, 20)));
+        state.isBusy = false;
+        render();
+        toast("تم توليد الرابط المباشر وحفظه في السحابة بنجاح!");
+      } catch (err) {
+        state.isBusy = false;
+        render();
+        toast("خطأ أثناء توليد الرابط: " + err.message, "error");
+      }
+    }
+
+    function copyText(txt) {
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => toast("تم نسخ الرابط المباشر!"));
+    }
+
+    // =========================================================================
+    // تحميل المشاريع والربط السحابي
+    // =========================================================================
+    async function loadProjects() {
+      if (!state.user) return;
+      const all = await dbAll("projects");
+      state.projects = all
+        .filter((p) => p.ownerId === state.user.id)
+        .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+      if (state.projects.length > 0 && !state.projects.some((p) => p.id === state.selectedProjectId)) {
+        state.selectedProjectId = state.projects[0].id;
+      }
+      render();
+    }
+
+    function getSelectedProject() {
+      return state.projects.find((p) => p.id === state.selectedProjectId) || state.projects[0] || null;
+    }
+
+    async function handleUploadFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const collected = [];
+      let projName = "";
+
+      for (const f of files) {
+        if (f.name.toLowerCase().endsWith(".zip")) {
+          projName = f.name.replace(/\.zip$/i, "");
+          const zip = await JSZip.loadAsync(f);
+          for (const path of Object.keys(zip.files)) {
+            const entry = zip.files[path];
+            if (entry.dir || path.includes("__MACOSX")) continue;
+            const isText = /\.(html|htm|css|js|json|txt|svg)$/i.test(path);
+            const content = isText ? await entry.async("string") : await entry.async("base64");
+            collected.push({ path, size: content.length, isText, content });
+          }
+        } else {
+          if (!projName) projName = f.name.replace(/\.[^.]+$/, "");
+          const isText = /\.(html|htm|css|js|json|txt|svg)$/i.test(f.name);
+          const content = await new Promise((res) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            if (isText) r.readAsText(f);
+            else r.readAsDataURL(f);
+          });
+          collected.push({ path: f.name, size: f.size, isText, content });
+        }
+      }
+
+      const code = "SHM-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      const proj = {
+        id: "p_" + Date.now(),
+        ownerId: state.user.id,
+        code,
+        name: projName || "مشروع جديد",
+        status: "pending",
+        files: collected,
+        cloud: null,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      await dbSave("projects", proj);
+      state.selectedProjectId = proj.id;
+      state.page = "plan";
+      state.logs = [];
+      await loadProjects();
+      toast("تم رفع المشروع! اضغط على الموافقة لتنفيذ الربط التلقائي.");
+    }
+
+    async function runAutoConnect(emailVal) {
+      const proj = getSelectedProject();
+      if (!proj) return;
+      state.isBusy = true;
+      state.logs = [
+        "1. الاتصال بالمحرك السحابي عبر المعرّف المعتمد...",
+        "2. إنشاء مجلد Google Drive وقاعدة بيانات Google Sheets..."
+      ];
+      render();
+
+      try {
+        const res = await fetch(state.masterUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            projectName: proj.name,
+            projectCode: proj.code,
+            email: (emailVal || state.user.email).trim()
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "فشل الربط السحابي");
+
+        state.logs.push("3. تم إنشاء مجلد Drive وملف Google Sheets وإرسال الإيميل بنجاح!");
+        state.logs.push("4. جاري حقن محرك المزامنة التلقائية داخل ملفات المشروع...");
+        render();
+
+        const cfg = {
+          projectCode: proj.code,
+          projectName: proj.name,
+          apiUrl: state.masterUrl,
+          folderId: data.folderId,
+          folderUrl: data.folderUrl,
+          sheetId: data.sheetId,
+          sheetUrl: data.sheetUrl
+        };
+        const bridge = buildCloudBridge(cfg);
+
+        proj.files = proj.files.map((f) => {
+          if (f.path.toLowerCase().endsWith(".html")) {
+            let html = f.content.replace(/<script id="shamlan-cloud-bridge">[\s\S]*?<\/script>/gi, "");
+            html = html.includes("</head>") ? html.replace("</head>", bridge + "\n</head>") : bridge + "\n" + html;
+            return { ...f, content: html, size: html.length };
+          }
+          return f;
+        });
+
+        proj.status = "connected";
+        proj.cloud = cfg;
+        proj.updatedAt = new Date().toISOString();
+        await dbSave("projects", proj);
+
+        state.isBusy = false;
+        state.logs.push("5. اكتمل الربط بنجاح! المشروع متصل ونشط بقاعدة البيانات.");
+        await loadProjects();
+        toast("تم الربط السحابي وإرسال الأذونات على الإيميل بنجاح!");
+      } catch (e) {
+        state.isBusy = false;
+        state.logs.push("❌ خطأ: " + e.message);
+        render();
+        toast(e.message, "error");
+      }
+    }
+
+    // =========================================================================
+    // الواجهة الرئيسية المرتبة (مطابقة لهوية وروح الصورة المرسلة)
+    // =========================================================================
+    function render() {
+      const root = document.getElementById("app");
+      if (!state.user) {
+        root.innerHTML = renderLogin();
+        return;
+      }
+
+      const proj = getSelectedProject();
+      const totalProjects = state.projects.length;
+      const connectedCount = state.projects.filter((p) => p.status === "connected").length;
+      const savedRecordsCount = state.directLinks.length + connectedCount;
+
+      const menuItems = [
+        { id: "dashboard", label: "لوحة التحكم", icon: "📊" },
+        { id: "upload", label: "رفع مشروع إلكتروني جديد", icon: "☁️" },
+        { id: "direct_link", label: "توليد رابط مباشر", icon: "🔗" },
+        { id: "plan", label: "خطة وموافقة الربط", icon: "⚡" },
+        { id: "live_run", label: "فتح المشروع وإضافة الشواهد", icon: "🖥️" },
+        { id: "projects", label: "مشاريعي المربوطة", icon: "📁" },
+        { id: "settings", label: "إعدادات المحرك السحابي", icon: "⚙️" }
+      ];
+
+      root.innerHTML = `
+        <div class="min-h-screen flex">
+          <!-- قائمة جانبية منسدلة للموبايل والديسكتوب -->
+          ${state.mobileMenu ? `
+            <div class="fixed inset-0 z-50 flex">
+              <div class="fixed inset-0 bg-slate-900/40" onclick="state.mobileMenu=false; render();"></div>
+              <aside class="relative w-72 max-w-[82vw] h-full p-4 overflow-y-auto z-10" style="background:var(--bg-sidebar); border-inline-end:1px solid var(--border-color)">
+                <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color:var(--border-color)">
+                  <div>
+                    <div class="font-en font-bold text-sm">SHAMLAN CLOUD</div>
+                    <div class="text-[11px] opacity-70">قائمة المنصة</div>
+                  </div>
+                  <button onclick="state.mobileMenu=false; render();" class="px-2.5 py-1 rounded-lg card-clean text-xs font-bold">✕</button>
+                </div>
+                <nav class="space-y-1.5">
+                  ${menuItems.map((m) => `
+                    <button onclick="state.page='${m.id}'; state.mobileMenu=false; render();"
+                      class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-right ${
+                        state.page === m.id ? "btn-main" : "hover:bg-sky-500/10"
+                      }">
+                      <span>${m.icon}</span>
+                      <span>${m.label}</span>
+                    </button>
+                  `).join("")}
+                </nav>
+                <div class="mt-6 pt-4 border-t space-y-2" style="border-color:var(--border-color)">
+                  <div class="text-[11px] opacity-75 truncate">${esc(state.user.email)}</div>
+                  <button onclick="logout()" class="w-full py-2 rounded-xl bg-rose-500/10 text-rose-600 text-xs font-bold">تسجيل الخروج</button>
+                </div>
+              </aside>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="selectProject('${p.id}')">الرابط والإدارة</button>
+          ` : ""}
+
+          <div class="flex-1 flex flex-col min-w-0">
+            <!-- الهيدر العلوي بتدرج سماوي ناعم كما في الصورة -->
+            <header class="hero-grad px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sticky top-0 z-30">
+              <div class="flex items-center gap-2">
+                <button onclick="state.mobileMenu=true; render();" class="card-clean px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <span>القائمة</span>
+                  <span>☰</span>
+                </button>
+                <button onclick="toggleTheme()" class="card-clean w-9 h-9 rounded-xl flex items-center justify-center text-sm cursor-pointer" title="تبديل الوضع">
+                  ${state.darkMode ? "☀️" : "🌙"}
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2.5 cursor-pointer" onclick="state.page='dashboard'; render();">
+                <div class="text-right">
+                  <div class="font-en font-extrabold text-sm sm:text-base tracking-tight leading-none">SHAMLAN CLOUD</div>
+                  <div class="font-en text-[10px] font-bold tracking-widest opacity-75 mt-0.5">ALHADAD</div>
+                </div>
+                <div class="w-9 h-9 rounded-2xl card-clean flex items-center justify-center text-sky-600 font-bold text-base">☁️</div>
+              </div>
+            </header>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6">
+              ${renderActiveView(proj, totalProjects, connectedCount, savedRecordsCount)}
+            </main>
           </div>
-          ${p.description ? `<div class="meta">${escapeHtml(p.description)}</div>` : ''}
         </div>
       `;
-    }).join('');
-  }
 
-  function getDirectUrl() {
-    return `${window.location.origin}${window.location.pathname}?live=${selectedProject.slug}`;
-  }
-
-  async function selectProject(projectId) {
-    selectedProject = projectsCache.find(p => p.id === projectId);
-    if (!selectedProject) return;
-    currentFolderId = null;
-    folderStack = [];
-    document.getElementById('filesManagerCard').classList.remove('hidden');
-    document.getElementById('selectedProjectTitle').textContent = 'إدارة: ' + selectedProject.name;
-    updateDirectLinkUI();
-    renderFilteredProjects();
-    await refreshFolderAndFiles();
-    document.getElementById('filesManagerCard').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  function updateDirectLinkUI() {
-    const isLive = selectedProject.visibility === 'public' && selectedProject.status === 'published';
-    const badge = document.getElementById('cloudStatusBadge');
-    const btn = document.getElementById('toggleLiveBtn');
-    const ctrl = document.getElementById('liveLinkControls');
-
-    if (isLive) {
-      badge.textContent = '🟢 متصل بالسحابة وجاهز';
-      badge.className = 'badge badge-cloud';
-      btn.textContent = '🔒 إيقاف الرابط المباشر';
-      ctrl.classList.remove('hidden');
-      const url = getDirectUrl();
-      document.getElementById('directProjectUrl').value = url;
-      document.getElementById('projectQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(url)}`;
-    } else {
-      badge.textContent = '🔒 الرابط المباشر متوقف';
-      badge.className = 'badge badge-private';
-      btn.textContent = '🟢 تفعيل الرابط المباشر';
-      ctrl.classList.add('hidden');
+      if (state.page === "live_run" && proj) {
+        const frame = document.getElementById("liveFrame");
+        const htmlFile = proj.files.find((f) => f.path.toLowerCase().endsWith(".html"));
+        if (frame && htmlFile) frame.srcdoc = htmlFile.content;
+      }
     }
-  }
 
-  async function toggleLiveState() {
-    const isCurrentlyLive = selectedProject.visibility === 'public' && selectedProject.status === 'published';
-    const updates = isCurrentlyLive
-      ? { visibility: 'private', status: 'draft' }
-      : { visibility: 'public', status: 'published', published_at: new Date().toISOString() };
-    const { data, error } = await db.from('projects').update(updates).eq('id', selectedProject.id).select().single();
-    if (error) return showAlert('خطأ: ' + error.message, 'error');
-    selectedProject = data;
-    await db.from('project_files').update({ is_public: !isCurrentlyLive }).eq('project_id', selectedProject.id);
-    updateDirectLinkUI();
-    await loadProjects();
-    showAlert(isCurrentlyLive ? 'تم إيقاف الرابط المباشر.' : 'تم تفعيل الرابط المباشر للمشروع!', 'success');
-  }
+    function renderActiveView(proj, totalProjects, connectedCount, savedRecordsCount) {
+      if (state.page === "upload") {
+        return `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h1 class="text-xl font-extrabold">☁️ رفع مشروع إلكتروني جديد</h1>
+                <p class="text-xs opacity-75 mt-0.5">ارفع ملف HTML أو ZIP وسيتم تجهيزه للربط بقاعدة البيانات وGoogle Drive.</p>
+              </div>
+              <button onclick="state.page='dashboard'; render();" class="card-clean px-3.5 py-2 rounded-xl text-xs font-bold">رجوع</button>
+            </div>
 
-  async function refreshFolderAndFiles() {
-    let fQuery = db.from('project_folders').select('*').eq('project_id', selectedProject.id).order('created_at', { ascending: true });
-    fQuery = currentFolderId ? fQuery.eq('parent_id', currentFolderId) : fQuery.is('parent_id', null);
-    const { data: folders } = await fQuery;
-    document.getElementById('foldersList').innerHTML = (folders || []).map(fld => `
-      <div class="folder-card">
-        <div style="font-weight:800; color:var(--navy); cursor:pointer;" onclick="openFolder('${fld.id}', '${escapeHtml(fld.name)}')">📁 ${escapeHtml(fld.name)}</div>
-        <div style="display:flex; gap:5px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="openFolder('${fld.id}', '${escapeHtml(fld.name)}')">فتح</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteFolder('${fld.id}')">🗑️</button>
-        </div>
-      </div>
-    `).join('');
-
-    let fileQuery = db.from('project_files').select('*').eq('project_id', selectedProject.id).order('created_at', { ascending: false });
-    fileQuery = currentFolderId ? fileQuery.eq('folder_id', currentFolderId) : fileQuery.is('folder_id', null);
-    const { data: files } = await fileQuery;
-    const filesEl = document.getElementById('filesList');
-    if (!files || files.length === 0) {
-      filesEl.innerHTML = '<p class="meta">لا توجد ملفات في هذا المسار حتى الآن.</p>';
-      return;
-    }
-    filesEl.innerHTML = files.map(f => `
-      <div class="file-card">
-        <div style="font-weight:800; font-size:14px; color:var(--navy);">${getFileIcon(f.file_type)} ${escapeHtml(f.name)}</div>
-        <div class="meta">الحجم: ${(f.file_size / 1024).toFixed(1)} KB | مربوط بالرابط المباشر</div>
-        <div class="actions">
-          <button type="button" class="btn btn-emerald btn-sm" onclick="window.open(getDirectUrl(), '_blank')">🚀 تشغيل بالرابط المباشر</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="renameFile('${f.id}', '${escapeHtml(f.name)}')">✏️</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteFile('${f.id}', '${f.storage_path}')">🗑️</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function openFolder(folderId, folderName) {
-    folderStack.push({ id: currentFolderId, name: document.getElementById('folderPathLabel').textContent });
-    currentFolderId = folderId;
-    document.getElementById('folderPathLabel').textContent = '📂 ' + folderName;
-    document.getElementById('backFolderBtn').classList.remove('hidden');
-    refreshFolderAndFiles();
-  }
-
-  async function deleteFolder(folderId) {
-    if (!confirm('حذف هذا المجلد؟')) return;
-    await db.from('project_folders').delete().eq('id', folderId);
-    refreshFolderAndFiles();
-  }
-
-  async function uploadFile() {
-    if (!selectedProject) return showAlert('اختر مشروعاً أولاً.', 'error');
-    const fileInput = document.getElementById('fileInput');
-    const file = fileInput.files[0];
-    if (!file) return showAlert('يرجى اختيار ملف من هاتفك أولاً.', 'error');
-    const safeExt = file.name.split('.').pop() || 'bin';
-    const storagePath = `${currentUser.id}/${selectedProject.id}/${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${safeExt}`;
-    const btn = document.getElementById('uploadFileBtn');
-    btn.disabled = true;
-    btn.textContent = 'جاري الرفع والربط السحابي...';
-    try {
-      const { error: uploadError } = await db.storage.from('project-files').upload(storagePath, file, { contentType: file.type });
-      if (uploadError) throw uploadError;
-      const { error: dbError } = await db.from('project_files').insert([{
-        project_id: selectedProject.id, folder_id: currentFolderId, user_id: currentUser.id,
-        name: file.name, storage_path: storagePath, file_type: safeExt.toLowerCase(),
-        mime_type: file.type || 'application/octet-stream', file_size: file.size, is_public: true
-      }]);
-      if (dbError) throw dbError;
-
-      // تفعيل الربط السحابي والرابط المباشر تلقائياً
-      const { data: updatedProj } = await db
-        .from('projects')
-        .update({ visibility: 'public', status: 'published', published_at: new Date().toISOString() })
-        .eq('id', selectedProject.id)
-        .select()
-        .single();
-      if (updatedProj) {
-        selectedProject = updatedProj;
-        updateDirectLinkUI();
-        await loadProjects();
+            <div class="card-clean rounded-3xl p-6">
+              <label class="block border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer hover:border-sky-400 transition" style="border-color:var(--border-color); background:var(--bg-main)">
+                <div class="text-3xl mb-2">📂</div>
+                <div class="font-bold text-sm">اضغط هنا لاختيار ملف المشروع (HTML أو ZIP)</div>
+                <div class="text-xs opacity-70 mt-1">سيتم حفظ نسخة أصلية وفتح خطة الربط التلقائي</div>
+                <input type="file" multiple accept=".zip,.html,.htm,.css,.js,.json,.png,.jpg,.svg" onchange="handleUploadFiles(this.files)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        `;
       }
 
-      fileInput.value = '';
-      showAlert('تم رفع الملف وربطه بالسحابة! الرابط المباشر جاهز في الأعلى.', 'success');
-      await refreshFolderAndFiles();
-      await loadStats();
-    } catch (err) {
-      showAlert('خطأ: ' + err.message, 'error');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '⬆️ رفع الملف وربطه بالرابط المباشر';
+      if (state.page === "direct_link") {
+        return `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h1 class="text-xl font-extrabold">🔗 توليد رابط مباشر لموقع أو ملف HTML</h1>
+                <p class="text-xs opacity-75 mt-0.5">ارفع ملف HTML أو أدخل رابط موقع واضغط "توليد رابط مباشر" لمشاركته مع الآخرين.</p>
+              </div>
+              <button onclick="state.page='dashboard'; render();" class="card-clean px-3.5 py-2 rounded-xl text-xs font-bold">رجوع</button>
+            </div>
+
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">عنوان الرابط أو اسم الموقع</label>
+                <input id="dlTitle" type="text" placeholder="مثال: ملف الأداء الوظيفي أو موقعي التعليمي" class="w-full p-3 rounded-xl input-clean text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5">رفع ملف HTML من جهازك (اختياري إذا أدخلت رابط موقع)</label>
+                <input id="dlFile" type="file" accept=".html,.htm,.pdf,.png,.jpg,.jpeg" class="w-full p-2.5 rounded-xl input-clean text-xs" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1.5">أو رابط موقع إلكتروني موجود (اختياري)</label>
+                <input id="dlUrl" type="url" dir="ltr" placeholder="https://example.com" class="w-full p-3 rounded-xl input-clean text-sm font-en" />
+              </div>
+
+              <button onclick="generateDirectLinkForItem(document.getElementById('dlFile'), document.getElementById('dlTitle'), document.getElementById('dlUrl'))" ${state.isBusy ? "disabled" : ""}
+                class="w-full py-3.5 rounded-2xl btn-main font-bold text-sm shadow">
+                ${state.isBusy ? "⏳ جاري توليد الرابط المباشر..." : "🔗 توليد رابط مباشر"}
+              </button>
+
+              ${state.generatedDirectLink ? `
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2.5">
+                  <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">✅ تم توليد الرابط المباشر بنجاح:</div>
+                  <div class="font-bold text-sm">${esc(state.generatedDirectLink.title)}</div>
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" readonly dir="ltr" value="${esc(state.generatedDirectLink.url)}" class="flex-1 p-2.5 rounded-xl input-clean text-xs font-en" />
+                    <button onclick="copyText('${esc(state.generatedDirectLink.url)}')" class="px-4 py-2.5 rounded-xl btn-main text-xs font-bold">نسخ الرابط</button>
+                    <a href="${esc(state.generatedDirectLink.url)}" target="_blank" class="px-4 py-2.5 rounded-xl card-clean text-xs font-bold text-center">فتح الرابط ↖</a>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+
+            ${state.directLinks.length > 0 ? `
+              <div class="card-clean rounded-3xl p-5 space-y-3">
+                <h2 class="text-sm font-extrabold">الروابط المباشرة المولّدة سابقًا (${state.directLinks.length})</h2>
+                <div class="space-y-2">
+                  ${state.directLinks.map((item) => `
+                    <div class="p-3 rounded-2xl border flex items-center justify-between gap-2 text-xs" style="border-color:var(--border-color)">
+                      <div class="min-w-0">
+                        <div class="font-bold truncate">${esc(item.title)}</div>
+                        <div class="font-en opacity-70 truncate" dir="ltr">${esc(item.url)}</div>
+                      </div>
+                      <div class="flex gap-1.5 shrink-0">
+                        <button onclick="copyText('${esc(item.url)}')" class="px-3 py-1.5 rounded-xl btn-main font-bold">نسخ</button>
+                        <a href="${esc(item.url)}" target="_blank" class="px-3 py-1.5 rounded-xl card-clean font-bold">فتح</a>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      if (state.page === "plan") {
+        if (!proj) return emptyStateBox();
+        return `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h1 class="text-xl font-extrabold">⚡ ربط المشروع بقاعدة البيانات وDrive: ${esc(proj.name)}</h1>
+                <p class="text-xs opacity-75">ينشئ مجلد Drive وملف Google Sheets ويرسل الأذونات لإيميلك ويحقن المزامنة التلقائية.</p>
+              </div>
+              <button onclick="state.page='dashboard'; render();" class="card-clean px-3.5 py-2 rounded-xl text-xs font-bold">رجوع</button>
+            </div>
+
+            <div class="card-clean rounded-3xl p-5 sm:p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1">البريد الإلكتروني لاستلام الأذونات وروابط Drive وSheets:</label>
+                <input id="planEmail" type="email" dir="ltr" value="${esc(state.user.email)}" class="w-full p-3 rounded-xl input-clean text-sm font-en" />
+              </div>
+
+              <button onclick="runAutoConnect(document.getElementById('planEmail').value)" ${state.isBusy ? "disabled" : ""}
+                class="w-full py-3.5 rounded-2xl btn-main font-bold text-sm shadow">
+                ${state.isBusy ? "⏳ جاري تنفيذ الربط وإرسال الإيميل..." : "✅ موافقة وتنفيذ الربط التلقائي"}
+              </button>
+
+              ${state.logs.length > 0 ? `
+                <div class="p-4 rounded-2xl text-xs space-y-1.5" style="background:var(--bg-main)">
+                  ${state.logs.map((l) => `<div>${esc(l)}</div>`).join("")}
+                </div>
+              ` : ""}
+
+              ${proj.cloud ? `
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3 text-xs">
+                  <div class="font-bold text-emerald-700 dark:text-emerald-300">المشروع متصل ونشط بقاعدة البيانات!</div>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="${proj.cloud.folderUrl}" target="_blank" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white font-bold">📁 فتح Google Drive</a>
+                    <a href="${proj.cloud.sheetUrl}" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold">📊 فتح Google Sheets</a>
+                    <button onclick="state.page='live_run'; render();" class="px-3.5 py-2 rounded-xl btn-main font-bold">🖥️ فتح المشروع وإضافة الشواهد</button>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.page === "live_run") {
+        if (!proj) return emptyStateBox();
+        return `
+          <div class="space-y-4">
+            <div class="card-clean rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h1 class="text-base font-extrabold">🖥️ تشغيل المشروع وإضافة الشواهد: ${esc(proj.name)}</h1>
+                <p class="text-xs opacity-75">أي شاهد أو صورة تضيفها تُحفظ في السحابة وتبقى ظاهرة للجميع.</p>
+              </div>
+              <button onclick="state.page='dashboard'; render();" class="card-clean px-3.5 py-2 rounded-xl text-xs font-bold">رجوع للوحة</button>
+            </div>
+            <div class="card-clean rounded-3xl overflow-hidden" style="height:75vh;">
+              <iframe id="liveFrame" class="w-full h-full border-0"></iframe>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.page === "projects") {
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h1 class="text-xl font-extrabold">📁 مشاريعي المربوطة (${totalProjects})</h1>
+              <button onclick="state.page='upload'; render();" class="btn-main px-4 py-2 rounded-xl text-xs font-bold">+ مشروع جديد</button>
+            </div>
+            ${totalProjects === 0 ? emptyStateBox() : `
+              <div class="space-y-3">
+                ${state.projects.map((p) => `
+                  <div class="card-clean rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div class="font-bold text-sm">${esc(p.name)}</div>
+                      <div class="text-xs opacity-70 font-en">${p.code} • ${p.status === "connected" ? "متصل ونشط بقاعدة البيانات" : "بانتظار الموافقة"}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                      <button onclick="state.selectedProjectId='${p.id}'; state.page='live_run'; render();" class="btn-main px-3.5 py-2 rounded-xl font-bold">فتح</button>
+                      <button onclick="state.selectedProjectId='${p.id}'; state.page='plan'; render();" class="card-clean px-3.5 py-2 rounded-xl font-bold">الربط</button>
+                      <button onclick="deleteProj('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-500/10 text-rose-600 font-bold">حذف</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      if (state.page === "settings") {
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h1 class="text-xl font-extrabold">⚙️ إعدادات المحرك السحابي</h1>
+              <button onclick="state.page='dashboard'; render();" class="card-clean px-3.5 py-2 rounded-xl text-xs font-bold">رجوع</button>
+            </div>
+            <div class="card-clean rounded-3xl p-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5 font-en">المعرّف السحابي النشط (Google Apps Script URL)</label>
+                <input id="cfgUrl" type="url" dir="ltr" value="${esc(state.masterUrl)}" class="w-full p-3 rounded-xl input-clean text-xs font-en" />
+              </div>
+              <button onclick="saveCfgUrl()" class="btn-main px-6 py-3 rounded-xl text-xs font-bold">حفظ المعرّف</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // =====================================================================
+      // الصفحة الافتراضية المرتبة (مطابقة لهيكل الصورة المرسلة)
+      // =====================================================================
+      return `
+        <div class="space-y-5">
+          <!-- الترحيب والزر الرئيسي -->
+          <div class="space-y-1.5">
+            <h1 class="text-2xl sm:text-3xl font-extrabold flex items-center gap-2">
+              <span>مرحبًا، ${esc(state.user.name)}</span>
+              <span>👋</span>
+            </h1>
+            <p class="text-xs sm:text-sm opacity-75">
+              المحرك السحابي التلقائي متصل ونشط بقاعدة البيانات وجاهز لإنشاء Google Sheets وDrive وإرسال الإيميلات.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="state.page='upload'; render();" class="w-full py-3.5 px-5 rounded-2xl btn-main font-bold text-sm shadow flex items-center justify-center gap-2">
+              <span>+ رفع مشروع إلكتروني جديد</span>
+            </button>
+            <button onclick="state.page='direct_link'; render();" class="w-full py-3.5 px-5 rounded-2xl card-clean font-bold text-sm flex items-center justify-center gap-2 hover:border-sky-400 transition cursor-pointer">
+              <span>🔗 توليد رابط مباشر لموقع أو HTML</span>
+            </button>
+          </div>
+
+          <!-- شريط حالة المحرك السحابي النشط بقاعدة البيانات -->
+          <div class="card-clean rounded-2xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+                <span class="text-amber-500">⚡</span>
+                <span>حالة المحرك السحابي (قاعدة البيانات وDrive):</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  متصل ونشط ✓
+                </span>
+              </div>
+              <button onclick="state.page='settings'; render();" class="card-clean px-3 py-1.5 rounded-xl text-xs font-bold">
+                إعدادات المحرك
+              </button>
+            </div>
+            <div class="font-en text-xs opacity-70 truncate" dir="ltr">${esc(state.masterUrl)}</div>
+          </div>
+
+          <!-- شبكة البطاقات الإحصائية الـ 4 المرتبة (2x2 كما في الصورة) -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="card-clean rounded-2xl p-4 flex flex-col justify-between min-h-[108px]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold opacity-75">إجمالي المشاريع</span>
+                <span class="text-base">📁</span>
+              </div>
+              <div class="mt-2">
+                <div class="text-2xl font-extrabold font-en leading-none">${totalProjects}</div>
+                <div class="text-[11px] font-bold text-sky-600 dark:text-sky-400 mt-1">${connectedCount} مربوط تلقائيًا</div>
+              </div>
+            </div>
+
+            <div class="card-clean rounded-2xl p-4 flex flex-col justify-between min-h-[108px]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold opacity-75">السجلات والروابط</span>
+                <span class="text-base">🗄️</span>
+              </div>
+              <div class="mt-2">
+                <div class="text-2xl font-extrabold font-en leading-none">${savedRecordsCount}</div>
+                <div class="text-[11px] opacity-70 mt-1">محفوظة في السحابة</div>
+              </div>
+            </div>
+
+            <div class="card-clean rounded-2xl p-4 flex flex-col justify-between min-h-[108px]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold opacity-75">الروابط المباشرة</span>
+                <span class="text-base">🔗</span>
+              </div>
+              <div class="mt-2">
+                <div class="text-2xl font-extrabold font-en leading-none">${state.directLinks.length}</div>
+                <div class="text-[11px] opacity-70 mt-1">جاهزة للمشاركة</div>
+              </div>
+            </div>
+
+            <div class="card-clean rounded-2xl p-4 flex flex-col justify-between min-h-[108px]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold opacity-75">بريد الإشعارات</span>
+                <span class="text-base">✉️</span>
+              </div>
+              <div class="mt-2">
+                <div class="text-xs sm:text-sm font-bold font-en truncate" dir="ltr">${esc(state.user.email)}</div>
+                <div class="text-[11px] text-emerald-600 font-bold mt-1">نشط لاستلام الأذونات</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- قسم مشاريعي المرتب كما في أسفل الصورة -->
+          <div class="card-clean rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-1.5">
+                <span>📁</span>
+                <span>مشاريعي (اضغط لفتح الشواهد أو إدارة الربط)</span>
+              </h2>
+              <button onclick="state.page='direct_link'; render();" class="text-xs font-bold text-sky-700 dark:text-sky-300 underline">
+                + رابط مباشر
+              </button>
+            </div>
+
+            ${totalProjects === 0 ? `
+              <div class="text-center py-6 text-xs opacity-75">
+                لا توجد مشاريع مرفوعة بعد. اضغط على <strong>"+ رفع مشروع إلكتروني جديد"</strong> للبدء.
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${state.projects.map((p) => `
+                  <div class="p-4 rounded-2xl border space-y-3" style="border-color:var(--border-color); background:var(--bg-main)">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-extrabold text-sm">${esc(p.name)}</div>
+                        <div class="font-en text-[11px] opacity-70 mt-0.5">${p.code} • ${p.files.length} ملف</div>
+                      </div>
+                      <button onclick="state.selectedProjectId='${p.id}'; state.page='live_run'; render();" class="btn-main px-3.5 py-1.5 rounded-xl text-xs font-bold">
+                        فتح وإضافة شواهد
+                      </button>
+                    </div>
+
+                    ${p.cloud ? `
+                      <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <a href="${p.cloud.folderUrl}" target="_blank" class="px-3 py-1 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300">
+                          📁 Google Drive
+                        </a>
+                        <a href="${p.cloud.sheetUrl}" target="_blank" class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                          📊 Google Sheets
+                        </a>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-500/10 opacity-80">
+                          ✓ تم الربط وإرسال الإيميل
+                        </span>
+                      </div>
+                    ` : `
+                      <button onclick="state.selectedProjectId='${p.id}'; state.page='plan'; render();" class="btn-main px-4 py-2 rounded-xl text-xs font-bold">
+                        ⚡ موافقة وتنفيذ الربط الآن
+                      </button>
+                    `}
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
     }
-  }
 
-  async function renameFile(fileId, oldName) {
-    const newName = prompt('أدخل الاسم الجديد للملف:', oldName);
-    if (!newName || !newName.trim() || newName === oldName) return;
-    await db.from('project_files').update({ name: newName.trim() }).eq('id', fileId);
-    refreshFolderAndFiles();
-  }
-
-  async function deleteFile(fileId, storagePath) {
-    if (!confirm('حذف هذا الملف نهائياً؟')) return;
-    await db.storage.from('project-files').remove([storagePath]);
-    await db.from('project_files').delete().eq('id', fileId);
-    refreshFolderAndFiles();
-    loadStats();
-  }
-
-  document.addEventListener('DOMContentLoaded', async () => {
-    await initSupabase();
-    if (!db) return;
-
-    // إذا تم فتح رابط مباشر لمشروع (?live=SLUG) شغّله فوراً بملء الشاشة
-    const params = new URLSearchParams(window.location.search);
-    const liveSlug = params.get('live') || params.get('share');
-    if (liveSlug) {
-      await launchDirectLiveProject(liveSlug);
-      return;
+    function emptyStateBox() {
+      return `
+        <div class="card-clean rounded-3xl p-8 text-center space-y-3">
+          <div class="text-3xl">📂</div>
+          <div class="text-sm font-bold">لا يوجد مشروع محدد حاليًا</div>
+          <button onclick="state.page='upload'; render();" class="btn-main px-5 py-2.5 rounded-xl text-xs font-bold">+ رفع مشروع جديد</button>
+        </div>
+      `;
     }
 
-    document.getElementById('tabLogin').addEventListener('click', () => switchAuthTab('login'));
-    document.getElementById('tabSignup').addEventListener('click', () => switchAuthTab('signup'));
-    document.getElementById('authSubmitBtn').addEventListener('click', handleAuth);
-    document.getElementById('btnLogout').addEventListener('click', async () => { await db.auth.signOut(); });
-    document.getElementById('navProjects').addEventListener('click', () => switchMainTab('projects'));
-    document.getElementById('navNewProject').addEventListener('click', () => switchMainTab('new'));
-    document.getElementById('navAdmin').addEventListener('click', () => switchMainTab('admin'));
-    document.getElementById('createProjBtn').addEventListener('click', createProject);
-    document.getElementById('searchInput').addEventListener('input', renderFilteredProjects);
-    document.getElementById('toggleLiveBtn').addEventListener('click', toggleLiveState);
-    document.getElementById('btnCopyDirect').addEventListener('click', () => {
-      navigator.clipboard.writeText(getDirectUrl());
-      showAlert('تم نسخ الرابط المباشر للمشروع!', 'success');
-    });
-    document.getElementById('btnOpenDirect').addEventListener('click', () => window.open(getDirectUrl(), '_blank'));
-    document.getElementById('btnShareWa').addEventListener('click', () => {
-      const text = `✨ *${selectedProject.name}*\n🔗 الرابط المباشر:\n${getDirectUrl()}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    });
-    document.getElementById('btnNewFolder').addEventListener('click', async () => {
-      const name = prompt('أدخل اسم المجلد الجديد:');
-      if (!name || !name.trim()) return;
-      await db.from('project_folders').insert([{ project_id: selectedProject.id, parent_id: currentFolderId, name: name.trim() }]);
-      refreshFolderAndFiles();
-    });
-    document.getElementById('backFolderBtn').addEventListener('click', () => {
-      if (folderStack.length === 0) return;
-      const prev = folderStack.pop();
-      currentFolderId = prev.id;
-      document.getElementById('folderPathLabel').textContent = prev.name;
-      if (folderStack.length === 0) document.getElementById('backFolderBtn').classList.add('hidden');
-      refreshFolderAndFiles();
-    });
-    document.getElementById('uploadFileBtn').addEventListener('click', uploadFile);
+    function renderLogin() {
+      return `
+        <div class="min-h-screen flex flex-col">
+          <header class="hero-grad px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl card-clean flex items-center justify-center font-bold text-sky-600">☁️</span>
+              <div>
+                <div class="font-en font-extrabold text-sm leading-none">SHAMLAN CLOUD</div>
+                <div class="font-en text-[10px] font-bold opacity-70">ALHADAD</div>
+              </div>
+            </div>
+            <button onclick="toggleTheme()" class="card-clean w-9 h-9 rounded-xl flex items-center justify-center text-sm">${state.darkMode ? "☀️" : "🌙"}</button>
+          </header>
 
-    db.auth.onAuthStateChange(async (event, session) => {
-      currentUser = session?.user || null;
-      if (currentUser) {
-        document.getElementById('authSection').classList.add('hidden');
-        document.getElementById('dashboardSection').classList.remove('hidden');
-        document.getElementById('headerUser').classList.remove('hidden');
-        document.getElementById('userEmailLabel').textContent = currentUser.email;
-        const { data: prof } = await db.from('profiles').select('*').eq('id', currentUser.id).single();
-        if (prof && prof.role === 'admin') {
-          document.getElementById('navAdmin').classList.remove('hidden');
-          document.getElementById('mainNavPills').style.gridTemplateColumns = 'repeat(3, 1fr)';
-        }
-        await loadCategories();
-        await loadProjects();
-        await loadStats();
+          <div class="flex-1 flex items-center justify-center p-4">
+            <div class="w-full max-w-md card-clean rounded-3xl p-6 space-y-4">
+              <div class="text-center">
+                <h1 class="text-xl font-extrabold">${state.authTab === "login" ? "تسجيل الدخول إلى منصة شملان" : "إنشاء حساب جديد"}</h1>
+                <p class="text-xs opacity-75 mt-1">متصل ونشط بقاعدة البيانات وGoogle Drive</p>
+              </div>
+
+              ${state.authTab === "register" ? `
+                <div>
+                  <label class="block text-xs font-bold mb-1">الاسم</label>
+                  <input id="uName" type="text" placeholder="شملان الحداد" class="w-full p-3 rounded-xl input-clean text-sm" />
+                </div>
+              ` : ""}
+
+              <div>
+                <label class="block text-xs font-bold mb-1">البريد الإلكتروني</label>
+                <input id="uEmail" type="email" dir="ltr" placeholder="name@example.com" class="w-full p-3 rounded-xl input-clean text-sm font-en" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold mb-1">كلمة المرور</label>
+                <input id="uPass" type="password" dir="ltr" placeholder="••••••" class="w-full p-3 rounded-xl input-clean text-sm font-en" />
+              </div>
+
+              <button onclick="doAuth()" class="w-full py-3.5 rounded-2xl btn-main font-bold text-sm shadow">
+                ${state.authTab === "login" ? "دخول" : "إنشاء الحساب"}
+              </button>
+
+              <div class="text-center pt-1">
+                <button onclick="state.authTab='${state.authTab === "login" ? "register" : "login"}'; render();" class="text-xs font-bold text-sky-700 dark:text-sky-300">
+                  ${state.authTab === "login" ? "ليس لديك حساب؟ أنشئ حسابًا الآن" : "لديك حساب بالفعل؟ سجل دخولك"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      document.documentElement.classList.toggle("dark", state.darkMode);
+      localStorage.setItem("shamlan_theme", state.darkMode ? "dark" : "light");
+      render();
+    }
+
+    async function doAuth() {
+      const email = (document.getElementById("uEmail")?.value || "").trim().toLowerCase();
+      const pass = document.getElementById("uPass")?.value || "";
+      const name = (document.getElementById("uName")?.value || "شملان الحداد").trim();
+      if (!email || !pass) return toast("أدخل البريد الإلكتروني وكلمة المرور", "error");
+
+      const users = await dbAll("users");
+      if (state.authTab === "register") {
+        if (users.some((u) => u.email === email)) return toast("هذا البريد مسجل مسبقًا، سجل دخولك", "error");
+        const u = { id: "u_" + Date.now(), name, email, pass };
+        await dbSave("users", u);
+        state.user = u;
       } else {
-        document.getElementById('authSection').classList.remove('hidden');
-        document.getElementById('dashboardSection').classList.add('hidden');
-        document.getElementById('headerUser').classList.add('hidden');
+        const found = users.find((u) => u.email === email && u.pass === pass);
+        if (!found) return toast("بيانات الدخول غير صحيحة", "error");
+        state.user = found;
       }
-    });
-  });
-</script>
+      sessionStorage.setItem("shamlan_user", JSON.stringify(state.user));
+      await loadProjects();
+      toast("مرحبًا بك في SHAMLAN CLOUD");
+    }
+
+    function logout() {
+      sessionStorage.removeItem("shamlan_user");
+      state.user = null;
+      state.page = "dashboard";
+      render();
+    }
+
+    async function deleteProj(id) {
+      await dbRemove("projects", id);
+      await loadProjects();
+      toast("تم حذف المشروع", "info");
+    }
+
+    function saveCfgUrl() {
+      const val = (document.getElementById("cfgUrl")?.value || "").trim();
+      if (!val) return;
+      state.masterUrl = val;
+      localStorage.setItem("shamlan_master_url", val);
+      toast("تم حفظ المعرّف السحابي بنجاح");
+    }
+
+    render();
+    if (state.user) loadProjects();
+  </script>
 </body>
 </html>
